@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Noctra Browser — Dark, Sleek, Powerful</title>
+    <style>
+        /* ===== RESET & GLOBAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a14;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: #6c5ce7;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER / NAV ===== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #1a1a3a;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #e0e0e0;
+        }
+
+        .logo span {
+            color: #6c5ce7;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            font-size: 15px;
+        }
+
+        .nav-links a {
+            color: #aaaacc;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #6c5ce7;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 0 40px;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #6c5ce7, #00b894);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: #8888aa;
+            margin: 18px 0 28px;
+            max-width: 500px;
+        }
+
+        .btn-download {
+            display: inline-block;
+            background: #6c5ce7;
+            color: #fff;
+            font-weight: 700;
+            font-size: 18px;
+            padding: 14px 40px;
+            border-radius: 40px;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-download:hover {
+            background: #7c6cf7;
+        }
+
+        .btn-download i {
+            margin-right: 10px;
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 260px;
+            background: #12122a;
+            border: 1px solid #1a1a3a;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(108, 92, 231, 0.08);
+        }
+
+        .hero-image .browser-mock {
+            background: #0f0f20;
+            border-radius: 12px;
+            padding: 16px 12px;
+            border: 1px solid #1a1a3a;
+        }
+
+        .hero-image .mock-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #14142a;
+            border-radius: 30px;
+            padding: 6px 12px;
+            margin-bottom: 10px;
+        }
+
+        .hero-image .mock-bar span {
+            background: #2a2a4a;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .hero-image .mock-bar .mock-url {
+            flex: 1;
+            font-size: 12px;
+            color: #8888aa;
+        }
+
+        .hero-image .mock-content {
+            background: #12122a;
+            border-radius: 8px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #444466;
+            font-size: 14px;
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin: 50px 0 16px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #8888aa;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+
+        /* ===== FEATURES GRID ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin: 20px 0 40px;
+        }
+
+        .feature-card {
+            background: #12122a;
+            border: 1px solid #1a1a3a;
+            border-radius: 16px;
+            padding: 24px 20px;
+            transition: border-color 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: #6c5ce7;
+        }
+
+        .feature-card .icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .feature-card p {
+            color: #8888aa;
+            font-size: 14px;
+        }
+
+        /* ===== SCREENSHOT ===== */
+        .screenshot-box {
+            background: #12122a;
+            border: 1px solid #1a1a3a;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            margin: 20px 0 40px;
+        }
+
+        .screenshot-box .mock-full {
+            background: #0f0f20;
+            border-radius: 12px;
+            padding: 16px;
+            border: 1px solid #1a1a3a;
+        }
+
+        .screenshot-box .mock-full .mock-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #14142a;
+            border-radius: 30px;
+            padding: 6px 14px;
+            margin-bottom: 12px;
+        }
+
+        .screenshot-box .mock-full .mock-bar .dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .screenshot-box .mock-full .mock-bar .dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #2a2a4a;
+        }
+
+        .screenshot-box .mock-full .mock-bar .dots span:nth-child(1) {
+            background: #e74c3c;
+        }
+        .screenshot-box .mock-full .mock-bar .dots span:nth-child(2) {
+            background: #f1c40f;
+        }
+        .screenshot-box .mock-full .mock-bar .dots span:nth-child(3) {
+            background: #2ecc71;
+        }
+
+        .screenshot-box .mock-full .mock-bar .mock-url {
+            flex: 1;
+            font-size: 13px;
+            color: #8888aa;
+            text-align: center;
+        }
+
+        .screenshot-box .mock-full .mock-window {
+            background: #0a0a14;
+            border-radius: 8px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #444466;
+            font-size: 14px;
+            border: 1px solid #1a1a3a;
+        }
+
+        /* ===== DOWNLOAD CTA ===== */
+        .cta-section {
+            text-align: center;
+            padding: 30px 0 50px;
+        }
+
+        .cta-section h2 {
+            font-size: 28px;
+        }
+
+        .cta-section p {
+            color: #8888aa;
+            margin: 8px 0 24px;
+        }
+
+        .version-badge {
+            display: inline-block;
+            background: #1a1a3a;
+            color: #8888aa;
+            font-size: 13px;
+            padding: 4px 16px;
+            border-radius: 30px;
+            margin-top: 8px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            border-top: 1px solid #1a1a3a;
+            padding: 24px 0 16px;
+            text-align: center;
+            color: #444466;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: #555577;
+        }
+
+        .footer a:hover {
+            color: #6c5ce7;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 32px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text p {
+                max-width: 100%;
+            }
+
+            .nav-links {
+                gap: 16px;
+                font-size: 13px;
+                flex-wrap: wrap;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .btn-download {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">🌙 Noctra<span>.</span></div>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#screenshots">Screenshots</a></li>
+                <li><a href="#download">Download</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <div class="container">
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Dark. Sleek. <br />Your Browser.</h1>
+                <p>
+                    Noctra is a lightweight, privacy-focused browser built for speed
+                    and style. Search across multiple engines, bookmark, theme, and more.
+                </p>
+                <a href="#download" class="btn-download">⬇ Download Now</a>
+                <div class="version-badge">v6.3.0</div>
+            </div>
+            <div class="hero-image">
+                <div class="browser-mock">
+                    <div class="mock-bar">
+                        <span></span><span></span><span></span>
+                        <span class="mock-url">🔍 Search or enter URL...</span>
+                        <span style="color:#6c5ce7;font-size:12px;">Go</span>
+                    </div>
+                    <div class="mock-content">
+                        <span>🔍 Search across 4 engines</span>
+                    </div>
+                </div>
+                <p style="font-size:13px;color:#555577;margin-top:12px;">
+                    Noctra Browser — Clean &amp; Fast
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== FEATURES ===== -->
+    <div class="container" id="features">
+        <h2 class="section-title">⚡ Built for You</h2>
+        <p class="section-sub">Everything you need in a modern browser.</p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon">🔍</div>
+                <h3>Multi-Engine Search</h3>
+                <p>Search across DuckDuckGo, Google, Yahoo, and Bing — all in one place.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📑</div>
+                <h3>Tabs &amp; History</h3>
+                <p>Multiple tabs with full browsing history. Your sessions stay organized.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">⭐</div>
+                <h3>Bookmarks</h3>
+                <p>Save your favorite pages and access them instantly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🎨</div>
+                <h3>Custom Themes</h3>
+                <p>Dark, Light, Purple, Cyan — pick the vibe that fits you.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">👤</div>
+                <h3>Accounts</h3>
+                <p>Login to save your bookmarks, history, and settings across devices.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🛡️</div>
+                <h3>Privacy First</h3>
+                <p>No tracking, no telemetry. Just a clean, private browsing experience.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SCREENSHOTS ===== -->
+    <div class="container" id="screenshots">
+        <h2 class="section-title">🖥️ See It in Action</h2>
+        <p class="section-sub">Clean, minimal, and powerful.</p>
+
+        <div class="screenshot-box">
+            <div class="mock-full">
+                <div class="mock-bar">
+                    <div class="dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <span class="mock-url">🌙 Noctra Browser</span>
+                    <span style="font-size:12px;color:#6c5ce7;">⬜ ➖ ✕</span>
+                </div>
+                <div class="mock-window">
+                    <div style="text-align:center;">
+                        <div style="font-size:28px;margin-bottom:6px;">🔍</div>
+                        <div style="color:#8888aa;font-size:15px;">Search anything across 4 engines</div>
+                        <div style="color:#555577;font-size:13px;margin-top:6px;">DuckDuckGo · Google · Yahoo · Bing</div>
+                    </div>
+                </div>
+            </div>
+            <p style="font-size:13px;color:#555577;margin-top:16px;">
+                ⚡ Lightning-fast search · 🔒 Privacy-first · 🎨 Custom themes
+            </p>
+        </div>
+    </div>
+
+    <!-- ===== DOWNLOAD ===== -->
+    <div class="container" id="download">
+        <div class="cta-section">
+            <h2>⬇ Ready to Switch?</h2>
+            <p>Download Noctra Browser v6.3.0 for Windows.</p>
+            <a href="#" class="btn-download" style="background:#00b894;">
+                ⬇ Download Installer (Windows)
+            </a>
+            <p style="font-size:13px;color:#555577;margin-top:14px;">
+                📦  ~50 MB · Works on Windows 10/11
+            </p>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="container">
+        <div class="footer">
+            <p>
+                🌙 Noctra Browser · Built with ❤️ by AshtonTheVA ·
+                <a href="#">GitHub</a> ·
+                <a href="#">Changelog</a>
+            </p>
+            <p style="font-size:12px;color:#333355;margin-top:6px;">
+                Noctra v6.3.0 · Open source · 2026
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>
